@@ -1706,12 +1706,11 @@ section[id] {
 
 .contact-left,
 .contact-form-side {
-  text-align: center;
+  text-align: left;
 }
 
 .contact-lede {
   margin-top: 22px;
-  margin-inline: auto;
   color: var(--ink-soft);
   max-width: 400px;
   line-height: 1.75;
