@@ -215,28 +215,42 @@ export function WhatIsBlock({ heading }: { heading: string }) {
       </div>
       </div>
       <div className="platform-aside">
-        <marquee
-          className="micro-marquee"
-          direction="left"
-          scrollamount="6"
-        >
-          <span className="tick-item">
-            <span className="tick-dot" aria-hidden="true" /> Full custody of
-            your funds at all times
-          </span>
-          <span className="tick-item">
-            <span className="tick-dot" aria-hidden="true" /> Read only
-            exchange access with no withdrawal rights
-          </span>
-          <span className="tick-item">
-            <span className="tick-dot" aria-hidden="true" /> A transparent
-            trade log with complete history
-          </span>
-          <span className="tick-item">
-            <span className="tick-dot" aria-hidden="true" /> Bank grade
-            encryption on every connection
-          </span>
-        </marquee>
+        <div className="micro-marquee">
+          <div className="marquee-track">
+            <span className="tick-item">
+              <span className="tick-dot" aria-hidden="true" /> Full custody
+              of your funds at all times
+            </span>
+            <span className="tick-item">
+              <span className="tick-dot" aria-hidden="true" /> Read only
+              exchange access with no withdrawal rights
+            </span>
+            <span className="tick-item">
+              <span className="tick-dot" aria-hidden="true" /> A transparent
+              trade log with complete history
+            </span>
+            <span className="tick-item">
+              <span className="tick-dot" aria-hidden="true" /> Bank grade
+              encryption on every connection
+            </span>
+            <span className="tick-item">
+              <span className="tick-dot" aria-hidden="true" /> Full custody
+              of your funds at all times
+            </span>
+            <span className="tick-item">
+              <span className="tick-dot" aria-hidden="true" /> Read only
+              exchange access with no withdrawal rights
+            </span>
+            <span className="tick-item">
+              <span className="tick-dot" aria-hidden="true" /> A transparent
+              trade log with complete history
+            </span>
+            <span className="tick-item">
+              <span className="tick-dot" aria-hidden="true" /> Bank grade
+              encryption on every connection
+            </span>
+          </div>
+        </div>
       </div>
     </>
   );
