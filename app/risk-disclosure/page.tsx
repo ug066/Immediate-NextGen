@@ -60,12 +60,7 @@ export default function RiskDisclosurePage() {
             If you are unsure whether trading is right for you, speak to a
             licensed financial advisor before connecting any capital.
           </p>
-          <CtaBand
-            title="Back To Immediate Nextgen"
-            sub="Everything clear? Head back to the platform and start trading."
-            label="Return Home"
-            href="/"
-          />
+          <CtaBand label="Return Home" href="/" />
         </div>
       </section>
     </main>

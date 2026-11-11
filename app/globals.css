@@ -1409,21 +1409,11 @@ section[id] {
 }
 
 .cta-band {
-  margin-top: clamp(40px, 5vw, 64px);
+  margin-top: clamp(36px, 4vw, 48px);
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
-  padding: 44px 24px;
+  justify-content: center;
+  padding: 32px 24px;
   border-top: 1px solid var(--line-strong);
-}
-
-.cta-band p {
-  color: var(--ink-soft);
-  max-width: 480px;
-  font-size: 15.5px;
-  line-height: 1.7;
 }
 
 .form-head {

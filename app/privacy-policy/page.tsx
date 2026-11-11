@@ -59,12 +59,7 @@ export default function PrivacyPolicyPage() {
             You can request a copy of your data, ask for corrections, or
             request deletion at any time by contacting our support team.
           </p>
-          <CtaBand
-            title="Back To Immediate Nextgen"
-            sub="Everything clear? Head back to the platform and start trading."
-            label="Return Home"
-            href="/"
-          />
+          <CtaBand label="Return Home" href="/" />
         </div>
       </section>
     </main>

@@ -67,12 +67,7 @@ export default function TermsAndConditionsPage() {
             platform after changes take effect means you accept the revised
             terms.
           </p>
-          <CtaBand
-            title="Back To Immediate Nextgen"
-            sub="Everything clear? Head back to the platform and start trading."
-            label="Return Home"
-            href="/"
-          />
+          <CtaBand label="Return Home" href="/" />
         </div>
       </section>
     </main>

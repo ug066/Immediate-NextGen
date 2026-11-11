@@ -264,7 +264,7 @@ export default function Home() {
               );
             })}
           </div>
-          <CtaBand title="Ready To Start Trading?" />
+          <CtaBand />
         </div>
       </section>
 
@@ -283,11 +283,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <CtaBand
-            title="Set Up Your Autopilot In Minutes"
-            sub="Four steps and three minutes. That is all it takes to hand your trading to the engine."
-            label="Get Started Now"
-          />
+          <CtaBand label="Get Started Now" />
         </div>
       </section>
 
@@ -530,10 +526,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <CtaBand
-            title="Join Thousands Of Traders"
-            sub="Create your account and connect your exchange in under three minutes."
-          />
+          <CtaBand />
         </div>
       </section>
 
@@ -554,12 +547,7 @@ export default function Home() {
               </details>
             ))}
           </div>
-          <CtaBand
-            title="Still Have Questions?"
-            sub="Our support team replies within 24 hours."
-            label="Contact Us"
-            href="/contact/"
-          />
+          <CtaBand label="Contact Us" href="/contact/" />
         </div>
       </section>
     </main>
