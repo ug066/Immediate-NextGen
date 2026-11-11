@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const countries = [
   { code: "AF", name: "Afghanistan", dial: "+93" },
@@ -198,16 +198,84 @@ export default function SignupForm({
   const [phone, setPhone] = useState("");
   const [country, setCountry] = useState(defaultCountry);
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const [consent, setConsent] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ ok: boolean; msg: string } | null>(
+    null
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("https://ipapi.co/json/")
+      .then((r) => r.json())
+      .then((d) => {
+        if (!cancelled && d && d.country_code) {
+          const found = countries.find(
+            (c) => c.code === String(d.country_code).toUpperCase()
+          );
+          if (found) setCountry(found);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const filtered = countries.filter((c) =>
+    `${c.name} ${c.dial} ${c.code}`
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!consent || submitting) return;
+    const fd = new FormData(e.currentTarget);
+    const body = {
+      firstName: String(fd.get("firstName") ?? ""),
+      lastName: String(fd.get("lastName") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      phone: phone ? `${country.dial} ${phone}` : "",
+      offerName: "ImmediateNextGen-Site",
+    };
+    setSubmitting(true);
+    setStatus(null);
+    try {
+      const res = await fetch("https://quantryxtech.com/homeMailAction.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const text = await res.text();
+      let data: { status?: string; success?: boolean; message?: string } = {};
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = {};
+      }
+      if (data.status === "success" || data.success === true) {
+        setStatus({
+          ok: true,
+          msg: "Your request has been received. Our team will contact you shortly.",
+        });
+        e.currentTarget.reset();
+        setPhone("");
+      } else {
+        setStatus({
+          ok: false,
+          msg: data.message ?? "Something went wrong. Please try again.",
+        });
+      }
+    } catch {
+      setStatus({ ok: false, msg: "Network error. Please try again." });
+    }
+    setSubmitting(false);
+  }
 
   return (
-    <form
-      action="https://quantryxtech.com/homeMailAction.php"
-      method="POST"
-      className="signup-form"
-    >
-      <input type="hidden" name="offername" value="ImmediateNextGEn-Site" />
-
+    <form onSubmit={handleSubmit} className="signup-form" noValidate={false}>
       {showHeading && (
         <div className="form-head">
           <h3 className="h3">Create Your Free Account</h3>
@@ -217,10 +285,10 @@ export default function SignupForm({
 
       <div className="form-row-2">
         <div className="form-field">
-          <label htmlFor="first_name">First Name</label>
+          <label htmlFor="firstName">First Name</label>
           <input
-            id="first_name"
-            name="first_name"
+            id="firstName"
+            name="firstName"
             type="text"
             placeholder="Enter First Name"
             autoComplete="given-name"
@@ -229,10 +297,10 @@ export default function SignupForm({
           />
         </div>
         <div className="form-field">
-          <label htmlFor="last_name">Last Name</label>
+          <label htmlFor="lastName">Last Name</label>
           <input
-            id="last_name"
-            name="last_name"
+            id="lastName"
+            name="lastName"
             type="text"
             placeholder="Enter Last Name"
             autoComplete="family-name"
@@ -264,7 +332,10 @@ export default function SignupForm({
               className="country-toggle"
               aria-haspopup="listbox"
               aria-expanded={open}
-              onClick={() => setOpen(!open)}
+              onClick={() => {
+                setOpen(!open);
+                setSearch("");
+              }}
             >
               <img
                 src={`https://flagcdn.com/w40/${country.code.toLowerCase()}.png`}
@@ -284,30 +355,45 @@ export default function SignupForm({
                   className="country-backdrop"
                   onClick={() => setOpen(false)}
                 />
-                <ul className="country-list" role="listbox">
-                  {countries.map((c) => (
-                    <li key={c.code}>
-                      <button
-                        type="button"
-                        className={c.code === country.code ? "selected" : ""}
-                        onClick={() => {
-                          setCountry(c);
-                          setOpen(false);
-                        }}
-                      >
-                        <img
-                          src={`https://flagcdn.com/w40/${c.code.toLowerCase()}.png`}
-                          alt=""
-                          width={20}
-                          height={14}
-                          loading="lazy"
-                        />
-                        <span>{c.name}</span>
-                        <span className="c-dial">{c.dial}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                <div className="country-panel">
+                  <div className="country-search">
+                    <input
+                      type="text"
+                      placeholder="Search Country"
+                      value={search}
+                      autoFocus
+                      onChange={(e) => setSearch(e.target.value)}
+                    />
+                  </div>
+                  <ul className="country-list" role="listbox">
+                    {filtered.map((c) => (
+                      <li key={c.code}>
+                        <button
+                          type="button"
+                          className={c.code === country.code ? "selected" : ""}
+                          onClick={() => {
+                            setCountry(c);
+                            setOpen(false);
+                            setSearch("");
+                          }}
+                        >
+                          <img
+                            src={`https://flagcdn.com/w40/${c.code.toLowerCase()}.png`}
+                            alt=""
+                            width={20}
+                            height={14}
+                            loading="lazy"
+                          />
+                          <span>{c.name}</span>
+                          <span className="c-dial">{c.dial}</span>
+                        </button>
+                      </li>
+                    ))}
+                    {filtered.length === 0 && (
+                      <li className="country-empty">No Country Found</li>
+                    )}
+                  </ul>
+                </div>
               </>
             )}
           </div>
@@ -322,20 +408,21 @@ export default function SignupForm({
             onChange={(e) => setPhone(e.target.value)}
           />
         </div>
-        <input
-          type="hidden"
-          name="phone"
-          value={phone ? `${country.dial} ${phone}` : ""}
-        />
       </div>
 
       <button
         type="submit"
         className="btn btn-accent form-submit"
-        disabled={!consent}
+        disabled={!consent || submitting}
       >
-        Sign Up Now
+        {submitting ? "Submitting..." : "Sign Up Now"}
       </button>
+
+      {status && (
+        <p className={`form-status ${status.ok ? "ok" : "err"}`}>
+          {status.msg}
+        </p>
+      )}
 
       <label className="form-consent">
         <input

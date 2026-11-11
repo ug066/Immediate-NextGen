@@ -1292,19 +1292,55 @@ section[id] {
   z-index: 20;
 }
 
-.country-list {
+.country-panel {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
   z-index: 21;
-  max-height: 280px;
-  overflow-y: auto;
+  width: 280px;
   background: #ffffff;
   border: 1px solid var(--line-strong);
   border-radius: 14px;
   padding: 6px;
-  width: 270px;
   box-shadow: 0 16px 40px -18px rgba(15, 20, 16, 0.25);
+}
+
+.country-search {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  z-index: 1;
+}
+
+.country-search input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.country-search input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.country-list {
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.country-empty {
+  padding: 14px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-faint);
 }
 
 .country-list li button {
@@ -1350,6 +1386,20 @@ section[id] {
 .form-submit:disabled {
   background: #b0c4d6;
   cursor: not-allowed;
+}
+
+.form-status {
+  font-size: 13.5px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.form-status.ok {
+  color: var(--accent-deep);
+}
+
+.form-status.err {
+  color: var(--red);
 }
 
 .form-note {
