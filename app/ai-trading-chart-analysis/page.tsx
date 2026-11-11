@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "AI Trading Chart Analysis | Immediate Nextgen",
   description:
     "AI trading chart analysis from Immediate Nextgen. Live prices, entry signals, and chart reasoning handled by the engine around the clock.",
+  alternates: {
+    canonical: "https://immediatenext-gen.net/ai-trading-chart-analysis/",
+  },
 };
 
 export default function AiTradingChartAnalysisPage() {

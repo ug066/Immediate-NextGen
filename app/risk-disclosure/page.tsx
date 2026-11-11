@@ -4,6 +4,9 @@ import CtaBand from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "Risk Disclosure | Immediate Nextgen",
   description: "Important risk information every Immediate Nextgen trader should read before trading.",
+  alternates: {
+    canonical: "https://immediatenext-gen.net/risk-disclosure/",
+  },
 };
 
 export default function RiskDisclosurePage() {

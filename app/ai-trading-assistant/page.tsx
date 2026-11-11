@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "AI Trading Assistant | Immediate Nextgen",
   description:
     "Your personal AI trading assistant from Immediate Nextgen. It never sleeps, never panics, and never misses a setup.",
+  alternates: {
+    canonical: "https://immediatenext-gen.net/ai-trading-assistant/",
+  },
 };
 
 export default function AiTradingAssistantPage() {

@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "AI Trading Platform | Immediate Nextgen",
   description:
     "Immediate Nextgen is the AI trading platform that handles entries, exits, and risk management while you live your life.",
+  alternates: {
+    canonical: "https://immediatenext-gen.net/ai-trading-platform/",
+  },
 };
 
 export default function AiTradingPlatformPage() {

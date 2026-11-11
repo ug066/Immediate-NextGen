@@ -4,6 +4,9 @@ import CtaBand from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "Privacy Policy | Immediate Nextgen",
   description: "How Immediate Nextgen collects, uses, and protects your personal information.",
+  alternates: {
+    canonical: "https://immediatenext-gen.net/privacy-policy/",
+  },
 };
 
 export default function PrivacyPolicyPage() {

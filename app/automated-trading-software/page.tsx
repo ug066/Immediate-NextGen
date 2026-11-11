@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Automated Trading Software | Immediate Nextgen",
   description:
     "Automated trading software from Immediate Nextgen that scans, decides, and executes in milliseconds while you sleep.",
+  alternates: {
+    canonical: "https://immediatenext-gen.net/automated-trading-software/",
+  },
 };
 
 export default function AutomatedTradingSoftwarePage() {

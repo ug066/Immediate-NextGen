@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Contact | Immediate Nextgen",
   description:
     "Questions about the Immediate Nextgen trading bot? Our support team replies within 24 hours.",
+  alternates: {
+    canonical: "https://immediatenext-gen.net/contact/",
+  },
 };
 
 export default function ContactPage() {

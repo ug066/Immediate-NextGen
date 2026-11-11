@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import SignupForm from "@/components/SignupForm";
 import TradingViewWidget from "@/components/TradingViewWidget";
 import CtaBand from "@/components/CtaBand";
 import { featureIcons } from "@/components/icons";
 import { WhatIsBlock } from "@/components/sections";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://immediatenext-gen.net/",
+  },
+};
 
 const stats = [
   { value: "$2.4B", label: "Monthly Volume" },

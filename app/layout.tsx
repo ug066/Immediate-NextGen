@@ -12,6 +12,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://immediatenext-gen.net"),
   title: "Immediate Nextgen | Autonomous Trading Bot",
   description:
     "Immediate Nextgen is an autonomous trading bot that scans global markets, executes entries in milliseconds, and manages risk while you sleep.",

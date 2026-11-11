@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Automated Trading System | Immediate Nextgen",
   description:
     "The Immediate Nextgen automated trading system connects to your exchange in four steps and trades with strict risk control around the clock.",
+  alternates: {
+    canonical: "https://immediatenext-gen.net/automated-trading-system/",
+  },
 };
 
 export default function AutomatedTradingSystemPage() {

@@ -4,6 +4,9 @@ import CtaBand from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "Terms And Conditions | Immediate Nextgen",
   description: "The terms and conditions that govern the Immediate Nextgen platform and services.",
+  alternates: {
+    canonical: "https://immediatenext-gen.net/terms-and-conditions/",
+  },
 };
 
 export default function TermsAndConditionsPage() {
