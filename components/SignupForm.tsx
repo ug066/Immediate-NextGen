@@ -207,17 +207,32 @@ export default function SignupForm({
 
   useEffect(() => {
     let cancelled = false;
-    fetch("https://ipapi.co/json/")
-      .then((r) => r.json())
-      .then((d) => {
-        if (!cancelled && d && d.country_code) {
-          const found = countries.find(
-            (c) => c.code === String(d.country_code).toUpperCase()
-          );
+    const apis = ["https://ipwho.is/", "https://ipapi.co/json/"];
+    let idx = 0;
+
+    const tryNext = () => {
+      if (cancelled || idx >= apis.length) return;
+      fetch(apis[idx++])
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error("bad"))))
+        .then((d) => {
+          if (cancelled || !d) return;
+          const code =
+            typeof d.country_code === "string" && d.country_code
+              ? d.country_code
+              : typeof d.countryCode === "string" && d.countryCode
+                ? d.countryCode
+                : "";
+          const found = code
+            ? countries.find((c) => c.code === code.toUpperCase())
+            : undefined;
           if (found) setCountry(found);
-        }
-      })
-      .catch(() => {});
+          else tryNext();
+        })
+        .catch(() => tryNext());
+    };
+
+    tryNext();
+
     return () => {
       cancelled = true;
     };
