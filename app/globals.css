@@ -1411,6 +1411,23 @@ section[id] {
   color: var(--red);
 }
 
+.thank-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 26px;
+}
+
+.thank-icon svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
 .form-note {
   font-size: 13px;
   color: var(--ink-faint);

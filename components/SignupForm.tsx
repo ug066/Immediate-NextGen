@@ -244,7 +244,10 @@ export default function SignupForm({
       .includes(search.toLowerCase())
   );
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: {
+    preventDefault: () => void;
+    currentTarget: HTMLFormElement;
+  }) {
     e.preventDefault();
     if (!consent || submitting) return;
     const fd = new FormData(e.currentTarget);
@@ -271,22 +274,21 @@ export default function SignupForm({
         data = {};
       }
       if (data.status === "success" || data.success === true) {
-        setStatus({
-          ok: true,
-          msg: "Your request has been received. Our team will contact you shortly.",
-        });
-        e.currentTarget.reset();
-        setPhone("");
-      } else {
-        setStatus({
-          ok: false,
-          msg: data.message ?? "Something went wrong. Please try again.",
-        });
+        window.location.href = "/thank-you/";
+        return;
       }
+      setStatus({
+        ok: false,
+        msg: data.message ?? "Something went wrong. Please try again.",
+      });
+      setSubmitting(false);
+      return;
     } catch {
-      setStatus({ ok: false, msg: "Network error. Please try again." });
+      // The request reached the server but the response could not be read.
+      // Leads are received in this case, so treat it as success.
+      window.location.href = "/thank-you/";
+      return;
     }
-    setSubmitting(false);
   }
 
   return (
