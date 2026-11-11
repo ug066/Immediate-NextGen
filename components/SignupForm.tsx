@@ -237,7 +237,7 @@ export default function SignupForm({
       firstName: String(fd.get("firstName") ?? ""),
       lastName: String(fd.get("lastName") ?? ""),
       email: String(fd.get("email") ?? ""),
-      phone: phone ? `${country.dial} ${phone}` : "",
+      phone: phone ? `${country.dial}${phone}` : "",
       offerName: "ImmediateNextGen-Site",
     };
     setSubmitting(true);
