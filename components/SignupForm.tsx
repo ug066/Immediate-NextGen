@@ -257,11 +257,12 @@ export default function SignupForm({
       email: String(fd.get("email") ?? ""),
       phone: phone ? `${country.dial}${phone}` : "",
       offerName: "ImmediateNextGen-Site",
+      offerWebsite: window.location.href,
     };
     setSubmitting(true);
     setStatus(null);
     try {
-      const res = await fetch("https://quantryxtech.com/homeMailAction.php", {
+      const res = await fetch("https://meridianc-au.com/webactive-gb.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
