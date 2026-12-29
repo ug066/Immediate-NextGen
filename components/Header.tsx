@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 const navLinks = [
   { label: "AI Platform", href: "/ai-trading-platform/" },
@@ -10,6 +13,8 @@ const navLinks = [
 ];
 
 export default function Header() {
+  const [open, setOpen] = useState(false);
+
   return (
     <header className="nav">
       <div className="container nav-inner">
@@ -20,16 +25,30 @@ export default function Header() {
             width={280}
             height={40}
             preload
-            style={{ height: 40, width: "auto" }}
+            className="brand-logo"
           />
         </a>
-        <nav className="nav-links" aria-label="Primary">
+        <nav
+          className={`nav-links${open ? " open" : ""}`}
+          aria-label="Primary"
+        >
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href}>
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
               {l.label}
             </a>
           ))}
         </nav>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
     </header>
   );
