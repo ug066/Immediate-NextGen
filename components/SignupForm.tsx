@@ -397,8 +397,7 @@ export default function SignupForm({
               <img
                 src={`https://flagcdn.com/w40/${country.code.toLowerCase()}.png`}
                 alt=""
-                width={24}
-                height={21}
+                height={16}
                 loading="lazy"
               />
               <span className="c-code">{country.dial}</span>
@@ -437,8 +436,7 @@ export default function SignupForm({
                           <img
                             src={`https://flagcdn.com/w40/${c.code.toLowerCase()}.png`}
                             alt=""
-                            width={24}
-                            height={21}
+                            height={16}
                             loading="lazy"
                           />
                           <span>{c.name}</span>
