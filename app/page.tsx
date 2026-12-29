@@ -264,7 +264,7 @@ export default function Home() {
               );
             })}
           </div>
-          <CtaBand external360 />
+          <CtaBand external360 label="Explore Vector AI 360" />
         </div>
       </section>
 

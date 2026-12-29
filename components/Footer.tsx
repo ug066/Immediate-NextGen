@@ -41,7 +41,7 @@ export default function Footer() {
                 alt="Immediate Nextgen"
                 width={308}
                 height={44}
-                style={{ height: 44, width: "auto" }}
+                className="brand-logo footer-logo"
               />
             </a>
             <p className="footer-tag">
@@ -51,7 +51,7 @@ export default function Footer() {
           </div>
           {footerCols.map((col) => (
             <div key={col.title}>
-              <h4>{col.title}</h4>
+              <h2 className="footer-col-title">{col.title}</h2>
               {col.links.map((l) => (
                 <a key={l.label} href={l.href}>
                   {l.label}

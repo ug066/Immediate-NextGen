@@ -191,6 +191,45 @@ const countries = [
 const defaultCountry =
   countries.find((c) => c.code === "AU") ?? countries[0];
 
+const phoneExamples: Record<string, string> = {
+  AU: "412 345 678",
+  GB: "7700 900123",
+  US: "555 0100",
+  CA: "416 555 0199",
+  NZ: "21 555 019",
+  IE: "85 123 4567",
+  DE: "151 12345678",
+  FR: "612 345 678",
+  ES: "612 345 678",
+  IT: "312 345 6789",
+  PT: "912 345 678",
+  NL: "612 345 678",
+  BE: "470 12 34 56",
+  CH: "76 123 45 67",
+  AT: "664 123 4567",
+  SE: "70 123 45 67",
+  NO: "412 34 567",
+  DK: "20 12 34 56",
+  FI: "41 234 5678",
+  PL: "512 345 678",
+  CZ: "601 234 567",
+  GR: "691 234 5678",
+  TR: "532 123 45 67",
+  RU: "912 345 67 89",
+  IN: "98765 43210",
+  PK: "300 1234567",
+  AE: "50 123 4567",
+  SA: "55 123 4567",
+  ZA: "82 123 4567",
+  JP: "90 1234 5678",
+  KR: "10 1234 5678",
+  SG: "8123 4567",
+  HK: "5123 4567",
+  CN: "138 0013 8000",
+  BR: "11 91234 5678",
+  MX: "55 1234 5678",
+};
+
 export default function SignupForm({
   showHeading = true,
 }: {
@@ -419,7 +458,7 @@ export default function SignupForm({
             id="phone_input"
             type="text"
             inputMode="tel"
-            placeholder="412 345 678"
+            placeholder={phoneExamples[country.code] ?? "Phone Number"}
             autoComplete="tel"
             className="form-input phone-input"
             value={phone}

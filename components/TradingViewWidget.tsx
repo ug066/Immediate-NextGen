@@ -61,16 +61,38 @@ export default function TradingViewWidget() {
     const container = containerRef.current;
     if (!container) return;
 
-    const script = document.createElement("script");
-    script.src =
-      "https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js";
-    script.async = true;
-    script.type = "text/javascript";
-    script.text = JSON.stringify(config);
-    container.appendChild(script);
+    let script: HTMLScriptElement | null = null;
+    let observer: IntersectionObserver | null = null;
+
+    const load = () => {
+      if (script) return;
+      script = document.createElement("script");
+      script.src =
+        "https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js";
+      script.async = true;
+      script.type = "text/javascript";
+      script.text = JSON.stringify(config);
+      container.appendChild(script);
+      observer?.disconnect();
+      observer = null;
+    };
+
+    // defer heavy widget until near viewport to keep initial load fast
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) load();
+        },
+        { rootMargin: "400px" }
+      );
+      observer.observe(container);
+    } else {
+      load();
+    }
 
     return () => {
-      script.remove();
+      observer?.disconnect();
+      script?.remove();
     };
   }, []);
 

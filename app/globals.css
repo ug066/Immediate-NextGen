@@ -9,13 +9,13 @@
   --paper-tint: #f2f6fa;
   --ink: #101410;
   --ink-soft: #565e55;
-  --ink-faint: #8a9288;
+  --ink-faint: #61685f;
   --line: #e6e9e0;
   --line-strong: #d3d9cc;
-  --accent: #009afd;
-  --accent-deep: #007acc;
+  --accent: #006db8;
+  --accent-deep: #00538c;
   --accent-tint: #e8f5ff;
-  --red: #c94f4f;
+  --red: #b03a3a;
   --white: #ffffff;
   --pad: clamp(20px, 3vw, 32px);
 }
@@ -174,10 +174,12 @@ section[id] {
 .tablet-stage {
   display: grid;
   place-items: center;
+  min-width: 0;
 }
 
 .tablet {
   position: relative;
+  min-width: 0;
   width: min(100%, 500px);
   aspect-ratio: 4 / 3.2;
   padding: 8px;
@@ -423,9 +425,25 @@ section[id] {
   color: #ffffff;
 }
 
+.nav-links a {
+  white-space: nowrap;
+}
+
+@media (min-width: 961px) and (max-width: 1099px) {
+  .nav-links {
+    gap: 16px;
+    font-size: 13px;
+  }
+}
+
 .brand-logo {
   height: 40px;
   width: auto;
+  max-width: 100%;
+}
+
+.footer-logo {
+  height: 44px;
 }
 
 .nav-toggle {
@@ -577,10 +595,12 @@ section[id] {
   display: grid;
   place-items: center;
   padding: 24px 0;
+  min-width: 0;
 }
 
 .phone {
   position: relative;
+  min-width: 0;
   width: min(100%, 235px);
   aspect-ratio: 9 / 18.6;
   padding: 6px;
@@ -1074,6 +1094,15 @@ section[id] {
 
 .markets-dark .markets-note {
   color: rgba(255, 255, 255, 0.55);
+}
+
+/* brighter accent/red for dark market rows (contrast) */
+.markets-dark .up {
+  color: #4db8ff;
+}
+
+.markets-dark .down {
+  color: #e57373;
 }
 
 .tv-widget {
@@ -1866,7 +1895,7 @@ a.contact-value:hover {
   line-height: 1.7;
 }
 
-.footer h4 {
+.footer h2.footer-col-title {
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -2025,8 +2054,33 @@ a.contact-value:hover {
     height: 30px;
   }
 
+  .footer-logo {
+    height: 32px;
+  }
+
   .nav-inner {
     height: 64px;
+  }
+
+  .tablet {
+    aspect-ratio: 4 / 5;
+  }
+
+  .lp-body {
+    grid-template-columns: 1fr;
+  }
+
+  .ph-card-top {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .ph-list li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ph-spark {
+    display: none;
   }
 
   .stats-grid {
