@@ -1964,6 +1964,10 @@ a.contact-value:hover {
     grid-template-columns: 1fr;
   }
 
+  .country-panel {
+    width: min(280px, calc(100vw - 48px));
+  }
+
   .feature-list {
     grid-template-columns: 1fr;
   }

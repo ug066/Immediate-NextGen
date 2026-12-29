@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { buildLeadPayload } from "@/lib/leadPayload";
 
 const countries = [
   { code: "AF", name: "Afghanistan", dial: "+93" },
@@ -251,14 +252,13 @@ export default function SignupForm({
     e.preventDefault();
     if (!consent || submitting) return;
     const fd = new FormData(e.currentTarget);
-    const body = {
+    const body = buildLeadPayload({
       firstName: String(fd.get("firstName") ?? ""),
       lastName: String(fd.get("lastName") ?? ""),
       email: String(fd.get("email") ?? ""),
       phone: phone ? `${country.dial}${phone}` : "",
-      offerName: "ImmediateNextGen-Site",
-      offerWebsite: window.location.href,
-    };
+      location: window.location,
+    });
     setSubmitting(true);
     setStatus(null);
     try {

@@ -264,7 +264,7 @@ export default function Home() {
               );
             })}
           </div>
-          <CtaBand />
+          <CtaBand external360 />
         </div>
       </section>
 
