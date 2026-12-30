@@ -13,6 +13,7 @@ export function buildLeadPayload(input: {
     email: input.email,
     phone: input.phone,
     offerName: "ImmediateNextGen-Site",
+    offerWebsite: input.location.href,
     custom1: input.location.hostname,
     custom2: input.location.href,
     custom3: "a",
